@@ -1,0 +1,7 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3 uid="uid://cjr7s3ltohtl1"]
+
+[ext_resource type="Texture2D" uid="uid://bjwxd2nnqs4pa" path="res://asstes/appleItem.png" id="1_dsm0i"]
+
+[resource]
+atlas = ExtResource("1_dsm0i")
+region = Rect2(656, 308, 300, 300)

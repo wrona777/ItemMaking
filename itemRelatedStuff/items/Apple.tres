@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cqq6sujim42aj"]
+
+[ext_resource type="Script" uid="uid://cekp34vwnqnbg" path="res://itemRelatedStuff/item_resource.gd" id="1_2k5vo"]
+[ext_resource type="Texture2D" uid="uid://cjr7s3ltohtl1" path="res://asstes/atlases/Apple_atlas.tres" id="1_h1fgf"]
+
+[resource]
+script = ExtResource("1_2k5vo")
+name = "Apple"
+Icon = ExtResource("1_h1fgf")
+size = Vector2i(300, 300)
+metadata/_custom_type_script = "uid://cekp34vwnqnbg"
