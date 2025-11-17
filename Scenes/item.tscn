@@ -1,37 +1,32 @@
-[gd_scene load_steps=3 format=3 uid="uid://dcm3aimq55bnx"]
+[gd_scene load_steps=5 format=3 uid="uid://dcm3aimq55bnx"]
 
 [ext_resource type="Script" uid="uid://dtpg1675butkt" path="res://Scripts/item.gd" id="1_ys0gr"]
 [ext_resource type="Resource" uid="uid://cqq6sujim42aj" path="res://itemRelatedStuff/items/Apple.tres" id="2_76mu4"]
+[ext_resource type="Shader" uid="uid://1v52qxu7nxlj" path="res://shaders/item.gdshader" id="3_u06aw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_76mu4"]
+shader = ExtResource("3_u06aw")
+shader_parameter/progress = 0.0
+shader_parameter/fill_color = Color(0, 0, 0, 0.65882355)
+shader_parameter/fill_strength = 0.30000001425
+shader_parameter/fill_min_y = 1.0
+shader_parameter/fill_max_y = 0.6130000291175
 
 [node name="Item" type="Control"]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -25.0
-offset_top = -25.0
-offset_right = 25.0
-offset_bottom = 25.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+offset_right = 50.0
+offset_bottom = 50.0
 script = ExtResource("1_ys0gr")
 item = ExtResource("2_76mu4")
 
 [node name="itemIcon" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_76mu4")
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="CooldownTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="CooldownTimer" to="." method="_on_cooldown_timer_timeout"]
